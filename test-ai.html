@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyRA AI 模型测试页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+        
+        h1 {
+            color: #2563eb;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        
+        .section h2 {
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 500;
+        }
+        
+        textarea, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+        }
+        
+        textarea {
+            min-height: 120px;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background: #1d4ed8;
+        }
+        
+        button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            min-height: 100px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #2563eb;
+            padding: 20px;
+        }
+        
+        .error {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+        
+        .success {
+            background: #d1fae5;
+            border-color: #10b981;
+        }
+        
+        .info {
+            background: #dbeafe;
+            border: 1px solid #2563eb;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #1e40af;
+        }
+        
+        .usage {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f3f4f6;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 MyRA AI 模型测试</h1>
+        <p class="subtitle">直接在浏览器中测试AI模型调用</p>
+        
+        <div class="info">
+            <strong>📝 使用说明：</strong><br>
+            1. 确保已在 .env 文件中配置 OPENAI_API_KEY<br>
+            2. 在下方输入框中输入问题或文本<br>
+            3. 点击按钮即可调用AI模型<br>
+            4. 支持两种模式：简单对话和文本分析
+        </div>
+        
+        <!-- 简单对话模式 -->
+        <div class="section">
+            <h2>💬 简单对话模式</h2>
+            <label for="chatMessage">输入您的问题：</label>
+            <textarea id="chatMessage" placeholder="例如：请解释一下什么是机器学习？"></textarea>
+            
+            <label for="chatModel" style="margin-top: 15px;">选择模型：</label>
+            <select id="chatModel">
+                <option value="gpt-4-turbo-preview">GPT-4 Turbo</option>
+                <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+            </select>
+            
+            <button onclick="sendChat()" id="chatBtn">发送消息</button>
+            <div id="chatResponse" class="response" style="display: none;"></div>
+        </div>
+        
+        <!-- 文本分析模式 -->
+        <div class="section">
+            <h2>📊 文本分析模式</h2>
+            <label for="analyzeText">输入要分析的文本：</label>
+            <textarea id="analyzeText" placeholder="粘贴您要分析的文本内容..."></textarea>
+            
+            <label for="analyzeQuestion" style="margin-top: 15px;">分析问题（可选）：</label>
+            <input type="text" id="analyzeQuestion" placeholder="例如：这段文本的主要观点是什么？">
+            
+            <label for="analyzeType" style="margin-top: 15px;">分析类型：</label>
+            <select id="analyzeType">
+                <option value="thematic">主题分析</option>
+                <option value="summary">摘要分析</option>
+                <option value="detailed">详细分析</option>
+            </select>
+            
+            <button onclick="analyzeText()" id="analyzeBtn">开始分析</button>
+            <div id="analyzeResponse" class="response" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // 简单对话
+        async function sendChat() {
+            const message = document.getElementById('chatMessage').value.trim();
+            const model = document.getElementById('chatModel').value;
+            const btn = document.getElementById('chatBtn');
+            const responseDiv = document.getElementById('chatResponse');
+            
+            if (!message) {
+                alert('请输入消息内容');
+                return;
+            }
+            
+            btn.disabled = true;
+            btn.textContent = '发送中...';
+            responseDiv.style.display = 'block';
+            responseDiv.className = 'response loading';
+            responseDiv.textContent = '正在调用AI模型，请稍候...';
+            
+            try {
+                const response = await fetch('/api/ai/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        model: model
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    responseDiv.className = 'response success';
+                    let html = `<strong>AI回复：</strong><br><br>${data.response}`;
+                    if (data.usage) {
+                        html += `<div class="usage">Token使用: ${data.usage.total_tokens} (输入: ${data.usage.prompt_tokens}, 输出: ${data.usage.completion_tokens})</div>`;
+                    }
+                    responseDiv.innerHTML = html;
+                } else {
+                    responseDiv.className = 'response error';
+                    responseDiv.textContent = '错误: ' + data.message;
+                }
+            } catch (error) {
+                responseDiv.className = 'response error';
+                responseDiv.textContent = '请求失败: ' + error.message;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '发送消息';
+            }
+        }
+        
+        // 文本分析
+        async function analyzeText() {
+            const text = document.getElementById('analyzeText').value.trim();
+            const question = document.getElementById('analyzeQuestion').value.trim();
+            const type = document.getElementById('analyzeType').value;
+            const btn = document.getElementById('analyzeBtn');
+            const responseDiv = document.getElementById('analyzeResponse');
+            
+            if (!text) {
+                alert('请输入要分析的文本');
+                return;
+            }
+            
+            btn.disabled = true;
+            btn.textContent = '分析中...';
+            responseDiv.style.display = 'block';
+            responseDiv.className = 'response loading';
+            responseDiv.textContent = '正在分析文本，请稍候...';
+            
+            try {
+                const response = await fetch('/api/ai/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        text: text,
+                        question: question || undefined,
+                        type: type
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    responseDiv.className = 'response success';
+                    let html = `<strong>分析结果：</strong><br><br>${data.analysis}`;
+                    if (data.usage) {
+                        html += `<div class="usage">Token使用: ${data.usage.total_tokens} (输入: ${data.usage.prompt_tokens}, 输出: ${data.usage.completion_tokens})</div>`;
+                    }
+                    responseDiv.innerHTML = html;
+                } else {
+                    responseDiv.className = 'response error';
+                    responseDiv.textContent = '错误: ' + data.message;
+                }
+            } catch (error) {
+                responseDiv.className = 'response error';
+                responseDiv.textContent = '请求失败: ' + error.message;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '开始分析';
+            }
+        }
+        
+        // 支持Enter键发送
+        document.getElementById('chatMessage').addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                sendChat();
+            }
+        });
+    </script>
+</body>
+</html>
+

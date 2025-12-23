@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyRA - Applied AI for transparent and reliable research insights</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>MyRA</h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <div class="nav-dropdown">
+                    <a href="#products" class="nav-link">Products <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#myra-pro">MyRA Pro</a>
+                        <a href="#myra-quant">MyRA Quant</a>
+                        <a href="#myra-max">MyRA Max</a>
+                    </div>
+                </div>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <div class="nav-dropdown">
+                    <a href="#ethics" class="nav-link">Ethics & Security <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#ethics">Ethics</a>
+                        <a href="#data-security">Data Security</a>
+                    </div>
+                </div>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#blog" class="nav-link">Blog</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#login" class="nav-link login-btn">Login</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Turn files into insights in <span class="highlight">days minutes</span></h1>
+                <h2 class="hero-subtitle">Transform your transcripts and papers into reliable analysis with our ethical AI</h2>
+                <div class="hero-buttons">
+                    <button class="btn-primary">Get Started For Free</button>
+                </div>
+                <div class="trusted-by">
+                    <p>Trusted by researchers, students and analysts at</p>
+                    <div class="trusted-logos">
+                        <div class="logo-placeholder">UCL</div>
+                        <div class="logo-placeholder">Think Tank</div>
+                        <div class="logo-placeholder">Growthly</div>
+                        <div class="logo-placeholder">Hackmasters</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <h2 class="section-title">From text to thematic reports—swiftly and securely</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Upload interview transcripts, notes or other documents</h3>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Ask your research question</h3>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Download your report</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">EXPLORE OUR AI POWERED RESEARCH TOOLS</h2>
+            <p class="section-subtitle">No matter the scale or complexity of your project, MyRA offers the right solution to help you <strong>revolutionize your research with ethical AI.</strong></p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>From text to thematic reports</h3>
+                    <p>Transform your interview transcripts, articles and other documents into comprehensive, thematic analysis. <strong>Results in minutes.</strong></p>
+                    <div class="product-buttons">
+                        <a href="#" class="btn-secondary">Learn more</a>
+                        <a href="#" class="btn-outline">Run an analysis for free</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <h3>Transforming texts into datasets</h3>
+                    <p>MyRA Quant transforms your reports, notes, interview transcripts into structured spreadsheets, allowing you to define key variables and gain quantitative insights from your qualitative data with ease.</p>
+                    <div class="product-buttons">
+                        <a href="#" class="btn-secondary">Learn more</a>
+                        <a href="#" class="btn-outline">Get started with quant</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Large datasets, deep research</h3>
+                    <p>Build a bespoke package for deep analysis on up to <strong>1,000 files.</strong> MyRA Max enables you to conduct rapid, AI powered analysis on larger, more complex datasets.</p>
+                    <div class="product-buttons">
+                        <a href="#" class="btn-secondary">Learn more</a>
+                        <a href="#" class="btn-outline">Build your package</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Join our community of empowered researchers</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p>"Just one click to upload all my transcripts, and I got a full report in under 10 minutes. Saved me a ton of time and hassle, a real game-changer!"</p>
+                    <div class="testimonial-author">
+                        <strong>PhD Candidate at UCL</strong>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p>"We fly 12 people from the US to Europe twice a year to do what this just did in 2 minutes".</p>
+                    <div class="testimonial-author">
+                        <strong>Program manager at Middle East Think Tank</strong>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p>"MyRA empowered me to simplify complex issues related to America's stance on the Israel-Palestine conflict and discover perspectives I hadn't considered before."</p>
+                    <div class="testimonial-author">
+                        <strong>Think Tank and PhD Candidate</strong>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p>"MyRA helped me meet deadlines, provided accurate insights, and made the research process feel like working with a skilled assistant than just a tool. Incredibly user-friendly!"</p>
+                    <div class="testimonial-author">
+                        <strong>Researcher at Growthly</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">BUILT BY RESEARCHERS, INFORMED BY ETHICS</h2>
+            <h3 class="section-subtitle">How MyRA can help you increase productivity</h3>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                    <h4>Cross-check your analysis</h4>
+                    <p>Use MyRA to compare your previous analysis with ours to ensure you haven't missed any potentially impactful findings.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4>Quick-start your drafts</h4>
+                    <p>Beat procrastination and receive a first draft ready for you to finalize.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-stream"></i>
+                    </div>
+                    <h4>Streamline your analytical process</h4>
+                    <p>Swap hours of deciphering reports, interview transcripts or other notes for swift analytical insights.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4>Uncover new insights from one dataset</h4>
+                    <p>Don't sit on old data, ask it new research questions. How many distinct insights, reports or papers can you instantly derive?</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h4>Add precision in numbers</h4>
+                    <p>Move beyond vague observations and get specific. Instantly know exactly how many files (e.g. interviews) align with a particular theme - be it 10, 20, or more.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Prioritize data security</h4>
+                    <p>Your data's privacy is paramount. Transcripts are encrypted and we delete all data daily to ensure nothing is stored beyond its purpose.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison">
+        <div class="container">
+            <h2 class="section-title">MYRA VS CHATGPT</h2>
+            <h3 class="section-subtitle">Tailored for analysts and researchers</h3>
+            
+            <div class="comparison-table">
+                <div class="table-header">
+                    <div class="header-cell"></div>
+                    <div class="header-cell">MyRA</div>
+                    <div class="header-cell">ChatGPT</div>
+                </div>
+                <div class="table-row">
+                    <div class="row-label">Quality of output</div>
+                    <div class="row-cell">Refined backend processes ensure high-quality and targeted responses</div>
+                    <div class="row-cell">Variable quality, sometimes inconsistent or off-topic</div>
+                </div>
+                <div class="table-row">
+                    <div class="row-label">Input volume</div>
+                    <div class="row-cell">Analyse up to 20 files with MyRA Pro and up to 1,000 with MyRA Max</div>
+                    <div class="row-cell">Limited to 10 files per prompt</div>
+                </div>
+                <div class="table-row">
+                    <div class="row-label">Length of output</div>
+                    <div class="row-cell">Consistently produces reports up to 15,000 words</div>
+                    <div class="row-cell">Limited in output length, often requires multiple prompts for long content</div>
+                </div>
+                <div class="table-row">
+                    <div class="row-label">Usability</div>
+                    <div class="row-cell">Streamlined, quick and user friendly for research needs</div>
+                    <div class="row-cell">More complex and less intuitive for complex tasks</div>
+                </div>
+                <div class="table-row">
+                    <div class="row-label">Security</div>
+                    <div class="row-cell">Does not train on your data</div>
+                    <div class="row-cell">May use your data for model training</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="use-cases">
+        <div class="container">
+            <h2 class="section-title">Use cases</h2>
+            <p class="section-subtitle">MyRA can handle most languages and give you polished English reports in minutes.</p>
+            <h3 class="use-case-question">How will you use MyRA to streamline your workflow?</h3>
+            
+            <div class="use-cases-grid">
+                <div class="use-case">
+                    <h4>Interview analysis</h4>
+                    <p>Whether you're an academic researcher, user researcher or just someone with a lot of interviews to analyse, MyRA excels at drawing out themes and providing a first draft. MyRA will not come with the same biases as you, which allows you to crosscheck your findings.</p>
+                    <p class="use-case-example">Have you conducted user research with 10 customers and want to know why people said they wanted to buy your product? Just upload your transcripts, ask MyRA and get insights without spending hours reviewing the interviews.</p>
+                </div>
+                <div class="use-case">
+                    <h4>Literature review</h4>
+                    <p>Get specific numbers as to how many papers mention a given theme.</p>
+                    <p class="use-case-example">Want to know what the big 5 consultancy firms think the future of work is? Feed MyRA the reports you've found online, and we'll do the rest.</p>
+                </div>
+                <div class="use-case">
+                    <h4>Policy report writing</h4>
+                    <p>MyRA saves you reading around and generates an analysis in minutes.</p>
+                    <p class="use-case-example">Want to know the EU's position on AI? Feed MyRA the latest policies and relevant newspaper articles and we'll deliver a concise, fully referenced analysis.</p>
+                </div>
+                <div class="use-case">
+                    <h4>Market trends analysis</h4>
+                    <p>MyRA can help you get the edge against your competitors by the sheer volume of information it can analyse.</p>
+                    <p class="use-case-example">Need to stay on top of emerging market trends? Gather relevant reports then ask MyRA to identify themes that affect your product strategy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">PRICING</h2>
+            <h3 class="section-subtitle">Try MyRA for free or upgrade for larger analyses and our advanced AI model</h3>
+            
+            <div class="pricing-cta">
+                <h2>Transform your approach to research</h2>
+                <p>And spend more time on what matters most to you.</p>
+                <button class="btn-primary">Get Your Free Report</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to our newsletter</h2>
+            <p>Sign up with your email address to receive the latest news and updates about MyRA, including our expert reviews of the latest papers on applied AI in qualitative research.</p>
+            
+            <form class="newsletter-form">
+                <input type="email" placeholder="Email Address" required>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+            <p class="privacy-note">We respect your privacy.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MyRA</h3>
+                    <p>Applied AI for transparent and reliable research insights</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="#myra-pro">MyRA Pro</a></li>
+                        <li><a href="#myra-quant">MyRA Quant</a></li>
+                        <li><a href="#myra-max">MyRA Max</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p><strong>BETA</strong> This is a new product. Your feedback will help us improve it.</p>
+                <p>MYRA © 2024 Empirika Ltd</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
